@@ -1,154 +1,287 @@
-# 📚 Library Management System
+# Library Management System
 
-A full-stack web application designed to simplify library operations by providing an online platform for book discovery, borrowing requests, fine calculation and library space reservations.
+## Project Overview
 
-The system provides a digital environment where library patrons can explore available books, manage their reading lists, submit borrowing requests and reserve library spaces. Librarians can manage library resources and oversee borrowing and booking activities.
+The Library Management System is a full-stack web application designed to simplify library operations and improve access to educational resources.
 
-## 1. Project Overview
+The project supports the United Nations Sustainable Development Goal 4 (Quality Education) by providing a digital platform through which users can explore books and access library services.
 
-Traditional library operations often involve manual processes for managing books, tracking borrowing activities and organizing shared library spaces.
+The application was developed using React, NestJS, Prisma ORM and PostgreSQL.
 
-The Library Management System aims to improve these processes through a centralized web application that connects patrons and librarians.
+## Features
 
-The project was developed as a full-stack application using React, NestJS, Prisma and PostgreSQL.
+- Browse available books.
+- View detailed information about individual books.
+- User registration and login.
+- Reading list functionality.
+- Book borrowing requests.
+- Library space booking.
+- User roles: Patron and Librarian.
+- Relational database management.
+- Booking conflict detection.
+- Fine calculation for overdue book returns.
 
-It aligns with **United Nations Sustainable Development Goal 4 (Quality Education)** by supporting access to learning resources and providing a digital platform for library services.
+## Technology Stack
 
-## 2. Key Features
+### Frontend
+- React
+- Vite
+- JavaScript
+- React Router
+- CSS
 
-### Book Catalogue
-- Browse the available book collection.
-- View individual book details.
-- Explore books organized by genre.
-- Search and discover reading materials.
+### Backend
+- NestJS
+- TypeScript
+- Node.js
+- REST API
+- Passport and JWT authentication
+- Class Validator
 
-### Reading List
-- Add books to a personal reading list.
-- View selected books.
-- Manage books selected for future reading.
+### Database
+- PostgreSQL
+- Neon PostgreSQL
+- Prisma ORM
 
-### Borrowing Management
-- Submit book borrowing requests.
-- Manage borrowing request statuses.
-- Track borrowing and return information.
-- Automatically calculate overdue fines.
-- Apply a fine rate of KSh 10 per overdue day.
+### Testing and Development
+- Jest
+- Git
+- GitHub
+- Visual Studio Code
+- Postman
 
-### Library Space Booking
-- View available library spaces.
-- Submit space booking requests.
-- Check for conflicting bookings.
-- Prevent overlapping reservations.
+### Deployment
+- Vercel – Frontend hosting
+- Render – Backend hosting
+- Neon – Database hosting
 
-### User Roles
-The system defines two user roles:
-
-- **PATRON:** A library user who accesses library resources and services.
-- **LIBRARIAN:** A user responsible for administrative library operations.
-
-### Database Management
-- Relational PostgreSQL database.
-- Database schema managed through Prisma ORM.
-- Database migrations.
-- Initial database seeding with sample genres, books and library spaces.
-
-## 3. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| React | Frontend development |
-| Vite | Frontend development server and build tool |
-| JavaScript | Frontend programming |
-| NestJS | Backend application framework |
-| TypeScript | Backend programming |
-| Prisma ORM | Database access and management |
-| PostgreSQL | Relational database |
-| Neon | Hosted PostgreSQL database |
-| Jest | Unit testing |
-| Git | Version control |
-| GitHub | Source code hosting |
-
-## 4. System Architecture
+## System Architecture
 
 The application follows a client-server architecture.
 
-**Frontend – React**
-
-Provides the user interface through which patrons and librarians interact with the system.
-
-**Backend – NestJS**
-
-Handles application logic, API requests, borrowing operations, booking operations and database communication.
-
-**Database – PostgreSQL**
-
-Stores application information, including users, books, genres, borrowing requests and library bookings.
-
-**ORM – Prisma**
-
-Manages database interactions, schema definitions and migrations.
-
-### Application Flow
+1. The React frontend provides the user interface.
+2. The frontend communicates with the NestJS backend through HTTP requests.
+3. The backend processes requests and application logic.
+4. Prisma ORM manages communication with the PostgreSQL database.
+5. The backend returns responses to the frontend.
 
 ```text
-          USER
-           |
-           v
-     REACT FRONTEND
-           |
-           | HTTP Requests
-           v
-      NESTJS BACKEND
-           |
-           v
-       PRISMA ORM
-           |
-           v
-    POSTGRESQL DATABASE
-          (NEON)
+User
+ |
+ v
+React Frontend (Vercel)
+ |
+ | HTTP Requests
+ v
+NestJS Backend (Render)
+ |
+ v
+Prisma ORM
+ |
+ v
+PostgreSQL Database (Neon)
 ```
 
-## 5. Database Design
+## Database Design
 
-The database uses a relational structure managed through Prisma.
+The application uses a relational PostgreSQL database.
 
 The main entities include:
 
-| Model | Description |
-|---|---|
-| User | Stores user account information and roles. |
-| Genre | Organizes books into categories. |
-| Book | Stores book information and genre relationships. |
-| BorrowRequest | Records book borrowing requests and their statuses. |
-| Space | Stores information about library spaces. |
-| Booking | Records library space reservations. |
+- User
+- Book
+- Genre
+- BorrowRequest
+- Space
+- Booking
 
-The database uses relationships to maintain data consistency and reduce unnecessary duplication.
+Relationships between these entities help maintain data consistency.
 
-## 6. Project Structure
+For example:
+- A genre can contain multiple books.
+- A user can make multiple borrowing requests.
+- A user can make multiple space bookings.
+- Each booking is associated with a library space.
+
+## Project Structure
 
 ```text
 library-management-system/
 │
 ├── api/
 │   ├── prisma/
-│   │   ├── schema.prisma
-│   │   └── seed.ts
-│   │
 │   ├── src/
-│   │   ├── prisma/
-│   │   ├── auth/
-│   │   ├── books/
-│   │   ├── genres/
-│   │   ├── borrow-requests/
-│   │   ├── bookings/
-│   │   ├── spaces/
-│   │   ├── app.module.ts
-│   │   └── main.ts
-│   │
 │   ├── test/
-│   ├── .env.example
-│   └── package.json
+│   ├── package.json
+│   └── .env.example
 │
 ├── client/
-│   ├
+│   ├── public/
+│   ├── src/
+│   └── package.json
+│
+├── docs/
+│   ├── screenshots/
+│   └── postman_collection.json
+│
+├── README.md
+├── DEPLOYMENT.md
+├── CONTRIBUTIONS.md
+└── .gitignore
+```
+
+## Running the Project Locally
+
+### Prerequisites
+
+Install the following:
+
+- Node.js
+- npm
+- Git
+- PostgreSQL database access
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd library-management-system
+```
+
+### 2. Configure the backend
+
+```bash
+cd api
+npm install
+```
+
+Create an `.env` file inside the `api` directory.
+
+Add your database connection string:
+
+```env
+DATABASE_URL="YOUR_POSTGRESQL_CONNECTION_STRING"
+```
+
+Configure any additional environment variables required by the authentication implementation.
+
+### 3. Generate Prisma Client and migrate the database
+
+```bash
+npx prisma generate
+npx prisma migrate deploy
+```
+
+To populate the database with sample data:
+
+```bash
+npx prisma db seed
+```
+
+### 4. Start the backend
+
+```bash
+npm run start:dev
+```
+
+The backend runs on:
+
+```text
+http://localhost:3000
+```
+
+### 5. Configure the frontend
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+```
+
+Create a `.env` file inside `client`.
+
+Add:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+### 6. Start the frontend
+
+```bash
+npm run dev
+```
+
+Vite will provide the local frontend address, usually:
+
+```text
+http://localhost:5173
+```
+
+## Live Application
+
+The project has been deployed using separate hosting services.
+
+| Component | Hosting Platform | URL |
+|---|---|---|
+| Frontend | Vercel | https://library-management-system-relp.vercel.app |
+| Backend | Render | https://library-management-system-kngy.onrender.com |
+| Database | Neon | PostgreSQL |
+
+Access the live application:
+
+https://library-management-system-relp.vercel.app
+
+Backend API – Books endpoint:
+
+https://library-management-system-kngy.onrender.com/books
+
+## Screenshots
+
+Application screenshots are stored in:
+
+`docs/screenshots/`
+
+The screenshots demonstrate the application's main interface and functionality, including the homepage, book catalogue, book details, authentication pages and library space booking.
+
+## Testing
+
+Jest is used for backend automated testing.
+
+Run unit tests:
+
+```bash
+cd api
+npm test
+```
+
+Run end-to-end tests:
+
+```bash
+npm run test:e2e
+```
+
+## Security
+
+- Database credentials are stored in environment variables.
+- Environment files containing secrets are excluded from Git.
+- JWT authentication infrastructure is used for authentication.
+- Backend request validation is configured using NestJS ValidationPipe.
+
+## Future Improvements
+
+Possible future improvements include:
+
+- Expanded administrative functionality.
+- More comprehensive automated end-to-end testing.
+- Improved reporting and analytics.
+- Additional library management workflows.
+
+## Developer
+
+Developed individually as part of a full-stack software development assignment.
+
+## Disclaimer
+
+This project was developed for educational purposes to demonstrate full-stack application development, database design, API development, testing and deployment.
