@@ -24,11 +24,15 @@ export class BooksService {
       const code = (error as { code?: string }).code;
 
       if (code === 'P2002') {
-        throw new ConflictException('A book with this ISBN already exists');
+        throw new ConflictException(
+          'A book with this ISBN already exists',
+        );
       }
 
       if (code === 'P2003') {
-        throw new NotFoundException('The selected genre does not exist');
+        throw new NotFoundException(
+          'The selected genre does not exist',
+        );
       }
 
       throw error;
@@ -65,7 +69,8 @@ export class BooksService {
 
     const skip = (page - 1) * limit;
 
-    const [books, total] = await this.prisma.$transaction([
+    // Run both read-only queries independently.
+    const [books, total] = await Promise.all([
       this.prisma.book.findMany({
         where,
         skip,
@@ -77,7 +82,10 @@ export class BooksService {
           title: 'asc',
         },
       }),
-      this.prisma.book.count({ where }),
+
+      this.prisma.book.count({
+        where,
+      }),
     ]);
 
     return {
@@ -121,11 +129,15 @@ export class BooksService {
       const code = (error as { code?: string }).code;
 
       if (code === 'P2002') {
-        throw new ConflictException('A book with this ISBN already exists');
+        throw new ConflictException(
+          'A book with this ISBN already exists',
+        );
       }
 
       if (code === 'P2003') {
-        throw new NotFoundException('The selected genre does not exist');
+        throw new NotFoundException(
+          'The selected genre does not exist',
+        );
       }
 
       throw error;
