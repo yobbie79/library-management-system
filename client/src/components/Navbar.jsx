@@ -25,9 +25,9 @@ function Navbar() {
       <div className="navbar-links">
         <Link to="/">Home</Link>
 
-        <span className="reading-count">
+        <Link to="/reading-list" className="reading-count">
           Reading List ({readingList.length})
-        </span>
+        </Link>
 
         {token ? (
           <>
@@ -48,6 +48,7 @@ function Navbar() {
         ) : (
           <>
             <Link to="/login">Login</Link>
+
             <Link to="/register" className="register-link">
               Register
             </Link>
